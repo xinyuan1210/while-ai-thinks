@@ -1,3 +1,5 @@
+> 本專案由 Shayne C.（`xinyuan1210`）、蔡承宏、黃柏淵共同開發，原 repo 為 https://github.com/Chester-RR/DBMS_Final_project，此為共同作者 Shayne C. 帳號下的複製版，Shayne 負責 ERD schema、內容檢舉與按讚 API、註冊問題除錯。
+
 # DBMS_Final_project
 
 資料庫管理期末專案
