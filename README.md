@@ -21,7 +21,7 @@ DBMS_Final_project
 ## 一、下載專案
 
 ```bash
-git clone https://github.com/Chester-RR/DBMS_Final_project.git
+git clone https://github.com/xinyuan1210/while-ai-thinks.git
 cd DBMS_Final_project
 ```
 
