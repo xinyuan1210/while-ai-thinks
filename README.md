@@ -140,7 +140,7 @@ node sql/gibberishData.js
 node sql/shop-system-sql.js
 ```
 
-注意：執行前請確認 `backend/.env` 的資料庫已建立且為預計初始化的目標資料庫。若使用 MySQL 8.0 且以非 `SUPER` 帳號執行 `createTable.js` 出現 `ER_BINLOG_CREATE_ROUTINE_NEED_SUPER`（建立 Trigger 權限），需由資料庫管理員設定 `SET GLOBAL log_bin_trust_function_creators = 1;` 或改用具備相應權限的帳號。
+注意：執行前請確認 `backend/.env` 的資料庫已建立且為預計初始化的目標資料庫。若使用 MySQL 8.0 且以非 `SUPER` 帳號執行 `createTable.js` 出現 `ER_BINLOG_CREATE_ROUTINE_NEED_SUPER`（建立 Trigger 權限），僅可在**隔離的測試 MySQL 實例**由資料庫管理員設定 `SET GLOBAL log_bin_trust_function_creators = 1;`（設定前先記錄原值，完成後還原原值；不要在正式或共用實例修改全域參數），或改用具備相應權限的帳號。
 
 ---
 
@@ -177,7 +177,7 @@ frontend/
 
 啟動方式（擇一）：
 
-1. 使用 `frontend/` 內建的 `live-server`：
+1. 使用 `frontend/` 內建的 `live-server`：保留第七節的後端終端機繼續運行，**另開一個新終端機並從 repo 根目錄開始**，再執行：
    ```bash
    cd frontend
    pnpm install
