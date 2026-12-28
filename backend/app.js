@@ -11,7 +11,7 @@ import forumRoutes from "./features/forum.js";
 import gibberishRoutes from "./features/gibberish.js";
 import levelRoutes from "./features/level.js";
 import loginRoutes from "./features/login.js";
-import notificationRoutes from "./features/notification.js";
+import notificationRoutes from "./features/Notification.js";
 import reportRoutes from "./features/report.js";
 import shopRoutes from "./features/shop.js";
 

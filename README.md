@@ -1,20 +1,18 @@
-> 本專案由 Shayne C.（`xinyuan1210`）、蔡承宏、黃柏淵共同開發，原 repo 為 https://github.com/Chester-RR/DBMS_Final_project，此為共同作者 Shayne C. 帳號下的複製版，Shayne 負責 ERD schema、內容檢舉與按讚 API、註冊問題除錯。
+> 這是三人共同開發的資料庫課程專題，感謝兩位夥伴共同完成。本儲存庫是我保留的專題副本。我負責 ERD 與資料表設計、內容檢舉與按讚 API，以及註冊流程除錯。
 
-# DBMS_Final_project
-
-資料庫管理期末專案
-
-# DBMS_Final_project
+# while-ai-thinks
 
 資料庫管理期末專案。
 
 本專案包含：
 
-DBMS_Final_project
-├── backend # 後端 Express + MySQL
-├── frontend # 前端 HTML 頁面
+```text
+while-ai-thinks
+├── backend/              # 後端 Express + MySQL（含 .env.example）
+├── frontend/             # 前端 HTML 頁面（入口：login.html；無 index.html）
 ├── .gitignore
 └── README.md
+```
 
 ---
 
@@ -22,7 +20,7 @@ DBMS_Final_project
 
 ```bash
 git clone https://github.com/xinyuan1210/while-ai-thinks.git
-cd DBMS_Final_project
+cd while-ai-thinks
 ```
 
 ---
@@ -131,16 +129,18 @@ MySQL 帳號密碼正確
 
 ---
 
-## 六、建立table
+## 六、建立資料表與初始化資料
 
-如果需要建立專案用的資料表，可以在 `backend` 資料夾底下執行：
+在 `backend` 資料夾底下**依序**執行四支 MySQL 初始化腳本：
 
 ```bash
 node sql/createTable.js
+node sql/feature-level-sql.js
+node sql/gibberishData.js
+node sql/shop-system-sql.js
 ```
 
-注意：  
-執行前請先確認 `createTable.js` 裡面的 SQL 是你要建立的資料表內容。
+注意：執行前請確認 `backend/.env` 的資料庫已建立且為預計初始化的目標資料庫。若使用 MySQL 8.0 且以非 `SUPER` 帳號執行 `createTable.js` 出現 `ER_BINLOG_CREATE_ROUTINE_NEED_SUPER`（建立 Trigger 權限），僅可在**隔離的測試 MySQL 實例**由資料庫管理員設定 `SET GLOBAL log_bin_trust_function_creators = 1;`（設定前先記錄原值，完成後還原原值；不要在正式或共用實例修改全域參數），或改用具備相應權限的帳號。
 
 ---
 
@@ -149,37 +149,42 @@ node sql/createTable.js
 在 `backend` 資料夾底下執行：
 
 ```bash
-node app.js
-```
-
-如果有設定 scripts，也可以使用：
-
-```bash
 pnpm start
 ```
 
-後端啟動後，前端就可以透過 API 路由和後端互動。
+（或 `pnpm dev` / `node app.js`。）
+
+後端預設監聽 `http://localhost:3000`，可用 `http://localhost:3000/ping` 確認服務啟動。
 
 ---
 
-## 八、前端檔案
+## 八、前端檔案與實際入口
 
-前端檔案放在：
+前端檔案放在 `frontend/` 資料夾，**本專案沒有 `frontend/index.html`**。
 
-```text
-frontend
-```
-
-目前主要頁面包含：
+實際存在的前端頁面：
 
 ```text
-forum.html
-fruitNinja.html
-interface.html
-login.html
+frontend/
+├── login.html          # 實際操作入口（登入／註冊；登入後導向 interface.html）
+├── interface.html      # 主頁面（未登入會導回 login.html）
+├── forum.html          # 論壇頁面
+├── notification.html   # 通知頁面
+├── shop.html           # 商店頁面（未登入會導回 login.html）
+├── history.html        # 歷史紀錄頁面（未登入會導回 login.html）
+└── fruitNinja.html     # 小遊戲頁面
 ```
 
-可以直接用 VS Code 的 Live Server 開啟前端頁面。
+啟動方式（擇一）：
+
+1. 使用 `frontend/` 內建的 `live-server`：保留第七節的後端終端機繼續運行，**另開一個新終端機並從 repo 根目錄開始**，再執行：
+   ```bash
+   cd frontend
+   pnpm install
+   pnpm start
+   ```
+   開啟瀏覽器前往 `http://127.0.0.1:8080/login.html`。
+2. 或在 VS Code 對 `frontend/login.html` 使用 Live Server 開啟。
 
 ---
 

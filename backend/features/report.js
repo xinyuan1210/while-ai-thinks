@@ -66,7 +66,7 @@ router.post("/gibberish", async (req, res) => {
 
     res.status(500).json({
       success: false,
-      message: error.sqlMessage || error.message || "檢舉失敗",
+      message: "檢舉失敗，請稍後再試",
     });
   }
 });
@@ -129,7 +129,7 @@ router.get("/pending", async (req, res) => {
 
     res.status(500).json({
       success: false,
-      message: error.sqlMessage || error.message || "取得檢舉列表失敗",
+      message: "取得檢舉列表失敗，請稍後再試",
     });
   }
 });
@@ -205,7 +205,7 @@ router.post("/:report_id/approve", async (req, res) => {
 
     res.status(500).json({
       success: false,
-      message: error.sqlMessage || error.message || "審核檢舉失敗",
+      message: "審核檢舉失敗，請稍後再試",
     });
   }
 });
@@ -253,7 +253,7 @@ router.post("/:report_id/reject", async (req, res) => {
 
     res.status(500).json({
       success: false,
-      message: error.sqlMessage || error.message || "駁回檢舉失敗",
+      message: "駁回檢舉失敗，請稍後再試",
     });
   }
 });
