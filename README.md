@@ -1,4 +1,4 @@
-> 本專案由 Shayne C.（`xinyuan1210`）與另兩位團隊成員共同開發（依隱私考量不於 README 公開共同開發者真名），原 repo 為 https://github.com/Chester-RR/DBMS_Final_project（是否保留或調整原 repo 連結以兼顧出處標示與去識別，待 Issue #11 確認）。此為共同作者 Shayne C. 帳號下的複製版，Shayne 負責 ERD schema、內容檢舉與按讚 API、註冊問題除錯。
+> 這是三人共同開發的資料庫課程專題，感謝兩位夥伴共同完成。本儲存庫是我保留的專題副本。我負責 ERD 與資料表設計、內容檢舉與按讚 API，以及註冊流程除錯。
 
 # while-ai-thinks
 
